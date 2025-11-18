@@ -22,11 +22,19 @@ def add_task(task):
     return task_id
 
 
-
-def get_tasks():
+def get_tasks(filter_type):
     conn = sqlite3.connect(path_db)
     cursor = conn.cursor()
-    cursor.execute(queries.SELECT_TASKS)
+
+    # cursor.execute(queries.SELECT_TASKS)
+
+    if filter_type == 'completed':
+        cursor.execute(queries.SELECT_TASKS_COMPLETED)
+    elif filter_type == 'uncompleted':
+        cursor.execute(queries.SELECT_TASKS_UNCOMPLETED)
+    else:
+        cursor.execute(queries.SELECT_TASKS)
+    
     tasks = cursor.fetchall()
     conn.close()
     return tasks
